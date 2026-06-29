@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CAFE LOTTERY — Menu</title>
+
+<!-- Google Fonts: Playfair Display (luxury display) + Vazirmatn (Persian) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,600&family=Vazirmatn:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- Lucide Icons (CDN) -->
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+.cat-wrap{ display:flex; flex-direction:column; }
+
+.cat-items{
+  max-height:0;
+  overflow:hidden;
+  transition:max-height .4s ease, margin .3s ease;
+  margin-top:0;
+}
+.cat-items.open{
+  max-height:1000px;
+  margin-top:14px;
+  margin-bottom:6px;
+}
+
+.item-row{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:12px 18px;
+  background:rgba(244,233,214,0.06);
+  border:1px solid rgba(201,162,75,0.3);
+  border-radius:14px;
+  margin-bottom:8px;
+  color:var(--cream);
+}
+.item-name{ font-weight:500; font-size:1rem; }
+.item-price{ color:var(--gold-light); font-weight:700; font-size:.92rem; }
+
+.menu-btn.active .center-circle{
+  transform:translate(-50%,-50%) scale(1.1);
+  filter:brightness(1.2);
+}
+
+/* ---------------- FLOATING TABLE NUMBER ---------------- */
+.table-float{
+  position:fixed;
+  top:0;
+  left:0;
+  width:82px;
+  height:60px;
+
+  background:linear-gradient(160deg, #E8CE8E, #C9A24B 55%, #4E3629);
+  color:#2C1B12;
+
+  display:none;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+
+  border-bottom-right-radius:70px;
+
+  z-index:9999;
+  box-shadow:0 4px 14px rgba(0,0,0,0.45);
+  padding-right:10px;
+}
+
+.table-float .table-label{
+  font-family:'Playfair Display', serif;
+  font-size:9px;
+  font-weight:600;
+  letter-spacing:.08em;
+  opacity:.75;
+  line-height:1;
+  margin-bottom:2px;
+  font-style:italic;
+}
+
+.table-float .table-number{
+  font-family:'Playfair Display', serif;
+  font-size:26px;
+  font-weight:900;
+  line-height:1;
+  letter-spacing:.02em;
+}
+
+  :root{
+    --brown-deep:   #2C1B12;
+    --brown:        #4E3629;
+    --brown-soft:   #6B4A37;
+    --gold:         #C9A24B;
+    --gold-light:   #E8CE8E;
+    --cream:        #F4E9D6;
+    --paper:        #1A0F0A;
+    --capsule-bg:   #F4E9D6;
+    --border-w:     2px;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    font-family:'Vazirmatn', system-ui, sans-serif;
+    color:var(--cream);
+    min-height:100vh;
+    position:relative;
+    overflow-x:hidden;
+
+    background:
+      radial-gradient(120% 70% at 50% -10%, rgba(232,206,142,0.55) 0%, rgba(201,162,75,0.28) 22%, rgba(78,54,41,0.0) 55%),
+      radial-gradient(90% 60% at 50% 8%, rgba(201,162,75,0.30) 0%, rgba(28,17,11,0) 45%),
+      linear-gradient(180deg, #3A271C 0%, #241710 40%, #170D08 100%);
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+    background-size: cover;
+  }
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    background: radial-gradient(140% 120% at 50% 0%, transparent 55%, rgba(0,0,0,0.55) 100%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  .wrap{
+    position:relative;
+    z-index:1;
+    max-width:480px;
+    margin:0 auto;
+    padding:0 18px 40px;
+  }
+
+  /* ---------------- HEADER / BRAND ---------------- */
+  header{
+    text-align:center;
+    padding:46px 12px 26px;
+  }
+
+  .brand-mark{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:64px; height:64px;
+    margin-bottom:14px;
+    border:var(--border-w) solid var(--gold);
+    border-radius:50%;
+    color:var(--gold-light);
+    box-shadow:0 0 28px rgba(201,162,75,0.35), inset 0 0 12px rgba(201,162,75,0.25);
+    animation:glowPulse 3.4s ease-in-out infinite;
+  }
+  .brand-mark svg{ width:30px; height:30px; }
+
+  .brand-name{
+    font-family:'Playfair Display', serif;
+    font-weight:900;
+    letter-spacing:.14em;
+    font-size:2.5rem;
+    line-height:1.05;
+    color:var(--cream);
+    text-shadow:0 2px 18px rgba(0,0,0,0.55), 0 0 24px rgba(201,162,75,0.25);
+  }
+  .brand-name .gold{ color:var(--gold-light); }
+
+  .brand-tag{
+    font-family:'Playfair Display', serif;
+    font-style:italic;
+    font-weight:600;
+    font-size:.95rem;
+    color:var(--gold);
+    margin-top:8px;
+    letter-spacing:.08em;
+  }
+
+  .divider{
+    width:140px; height:1px; margin:18px auto 0;
+    background:linear-gradient(90deg, transparent, var(--gold), transparent);
+    position:relative;
+  }
+  .divider::after{
+    content:"❖";
+    position:absolute; top:-11px; left:50%; transform:translateX(-50%);
+    color:var(--gold); font-size:13px;
+    background:transparent;
+  }
+
+  .menu-title{
+    text-align:center;
+    margin:30px 0 22px;
+    font-family:'Playfair Display', serif;
+    font-size:1.15rem;
+    letter-spacing:.35em;
+    color:var(--gold-light);
+    text-transform:uppercase;
+  }
+
+  /* ---------------- MENU LIST ---------------- */
+  .menu{
+    display:flex;
+    flex-direction:column;
+    gap:26px;
+  }
+
+  .menu-btn{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    height:62px;
+    cursor:pointer;
+    border:none;
+    background:transparent;
+    width:100%;
+
+    opacity:0;
+    transform:translateY(34px);
+  }
+
+  .menu-btn.in{
+    animation:slideUp .55s cubic-bezier(.2,.8,.25,1) forwards;
+  }
+
+  .cap{
+    flex:1;
+    height:100%;
+    display:flex;
+    align-items:center;
+    background:var(--capsule-bg);
+    border:var(--border-w) solid var(--brown);
+    color:var(--brown-deep);
+    font-weight:700;
+    overflow:hidden;
+    box-shadow:0 6px 18px rgba(0,0,0,0.35);
+  }
+
+  .cap.left {
+    border-radius: 34px 0 0 34px;       
+    justify-content: flex-start;
+    text-align: left;
+    padding-left: 20px;
+    padding-right: 45px;
+    border-left: none;
+  }
+
+  .cap.right {
+    border-radius: 0 34px 34px 0;       
+    justify-content: flex-end;
+    text-align: right;
+    padding-right: 20px;
+    padding-left: 45px;
+    border-right: none;
+  }
+
+  .cap .label-en {
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+
+  .cap .label-fa {
+    display: block;
+    width: 100%;
+    text-align: right;
+  }
+
+  .cap .label-fa{
+    font-family:'Vazirmatn', sans-serif;
+    font-size:1.12rem;
+    font-weight:700;
+  }
+  .cap .label-en{
+    font-family:'Playfair Display', serif;
+    font-size:1rem;
+    font-weight:600;
+    letter-spacing:.04em;
+    font-style:italic;
+  }
+
+  .center-circle{
+    position:absolute;
+    left:50%; top:50%;
+    transform:translate(-50%,-50%);
+    width:64px; height:64px;
+    border-radius:50%;
+    background:linear-gradient(160deg, #5C4130, #3A2418);
+    border:var(--border-w) solid var(--brown);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color:var(--gold-light);
+    z-index:5;
+    box-shadow:0 4px 14px rgba(0,0,0,0.5), inset 0 0 10px rgba(201,162,75,0.25);
+    transition:transform .25s ease, filter .25s ease;
+  }
+  .center-circle svg{ width:28px; height:28px; }
+
+  @media (hover:hover){
+    .menu-btn:hover{ transform:translateY(0) scale(1.02); filter:brightness(1.06); }
+    .menu-btn:hover .center-circle{ transform:translate(-50%,-50%) scale(1.08); filter:brightness(1.15); }
+  }
+  .menu-btn:active .center-circle{ animation:bounceIn .4s ease; }
+
+  /* ---------------- FOOTER ---------------- */
+  footer{
+    margin-top:46px;
+  }
+
+  .notice{
+    text-align:center;
+    border:1px solid var(--gold);
+    border-radius:16px;
+    padding:14px 16px;
+    background:linear-gradient(180deg, rgba(201,162,75,0.16), rgba(201,162,75,0.05));
+    color:var(--gold-light);
+    font-weight:500;
+    letter-spacing:.02em;
+    animation:softPulse 2.6s ease-in-out infinite;
+  }
+  .notice strong{ color:var(--cream); }
+
+  .map-card{
+    margin-top:22px;
+    border-radius:18px;
+    overflow:hidden;
+    border:var(--border-w) solid var(--brown);
+    box-shadow:0 8px 24px rgba(0,0,0,0.4);
+  }
+  .map-card iframe{ display:block; width:100%; height:200px; border:0; filter:sepia(.25) saturate(1.1); }
+
+  .credit{
+    text-align:center;
+    font-size:.78rem;
+    color:var(--brown-soft);
+    margin-top:24px;
+    letter-spacing:.04em;
+  }
+
+  /* ---------------- STICKY ROUTE BAR ---------------- */
+  .sticky-route{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    z-index:50;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, rgba(23,13,8,0), rgba(23,13,8,0.92) 38%);
+    display:flex; justify-content:center;
+    pointer-events:none;
+  }
+  .route-btn{
+    pointer-events:auto;
+    display:inline-flex;
+    align-items:center;
+    gap:10px;
+    background:linear-gradient(160deg, var(--gold-light), var(--gold));
+    color:var(--brown-deep);
+    font-family:'Vazirmatn', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    border:none;
+    border-radius:40px;
+    padding:14px 30px;
+    box-shadow:0 8px 22px rgba(0,0,0,0.45), 0 0 18px rgba(201,162,75,0.4);
+    cursor:pointer;
+    text-decoration:none;
+    transition:transform .2s ease, filter .2s ease;
+  }
+  .route-btn:hover{ transform:scale(1.03); filter:brightness(1.05); }
+  .route-btn:active{ transform:scale(.97); }
+  .route-btn svg{ width:20px; height:20px; }
+
+  /* ---------------- STICKY BAR — TWO-PART MODE ---------------- */
+  .sticky-bar-split{
+    position:fixed;
+    left:0; right:0; bottom:0;
+    z-index:50;
+    padding:10px 10px calc(10px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg, rgba(23,13,8,0), rgba(23,13,8,0.92) 38%);
+    display:flex;
+    gap:10px;
+    pointer-events:none;
+  }
+
+  .bar-section{
+    pointer-events:auto;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    border-radius:40px;
+    cursor:pointer;
+    font-family:'Vazirmatn', sans-serif;
+    font-weight:700;
+    font-size:1rem;
+    border:none;
+    text-decoration:none;
+    transition:transform .2s ease, filter .2s ease;
+  }
+  .bar-section:hover{ transform:scale(1.03); filter:brightness(1.05); }
+  .bar-section:active{ transform:scale(.97); }
+
+  .waiter-btn{
+    flex: 1;
+    background: linear-gradient(160deg, #E8CE8E, #C9A24B);
+    color: var(--brown-deep);
+    position: relative;
+    padding: 8px 0;
+  }
+
+  .waiter-btn .bell-container{
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .waiter-btn .bell-container svg{
+    width: 40px;
+    height: 40px;
+    stroke-width: 1.6;
+  }
+
+  .waiter-btn .table-num-overlay{
+    position: absolute;
+    top: 44%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Playfair Display', serif;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--brown-deep);
+    line-height: 1;
+    pointer-events: none;
+  }
+
+  .waiter-btn.ringing .bell-container{
+    animation: bellShake .5s ease;
+  }
+
+  .cart-btn{
+    flex: 3;
+    background: linear-gradient(160deg, var(--gold-light), var(--gold));
+    color: var(--brown-deep);
+    box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 18px rgba(201,162,75,0.4);
+    padding: 14px 20px;
+  }
+  .cart-btn svg{ width:22px; height:22px; }
+
+  .bottom-spacer{ height:90px; }
+
+  /* ---------------- KEYFRAMES ---------------- */
+  @keyframes slideUp{
+    from{ opacity:0; transform:translateY(34px); }
+    to  { opacity:1; transform:translateY(0); }
+  }
+  @keyframes bounceIn{
+    0%{ transform:translate(-50%,-50%) scale(1); }
+    40%{ transform:translate(-50%,-50%) scale(0.86); }
+    70%{ transform:translate(-50%,-50%) scale(1.12); }
+    100%{ transform:translate(-50%,-50%) scale(1); }
+  }
+  @keyframes bellShake{
+    0%,100%{ transform:rotate(0); }
+    20%{ transform:rotate(-12deg); }
+    40%{ transform:rotate(10deg); }
+    60%{ transform:rotate(-6deg); }
+    80%{ transform:rotate(4deg); }
+  }
+  @keyframes softPulse{
+    0%,100%{ box-shadow:0 0 0 rgba(201,162,75,0); opacity:.92; }
+    50%    { box-shadow:0 0 22px rgba(201,162,75,0.4); opacity:1; }
+  }
+  @keyframes glowPulse{
+    0%,100%{ box-shadow:0 0 18px rgba(201,162,75,0.28), inset 0 0 10px rgba(201,162,75,0.2); }
+    50%    { box-shadow:0 0 34px rgba(201,162,75,0.5), inset 0 0 16px rgba(201,162,75,0.35); }
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{ animation:none !important; transition:none !important; }
+    .menu-btn{ opacity:1 !important; transform:none !important; }
+  }
+</style>
+</head>
+
+<body>
+  <div class="table-float" id="tableBox">
+    <span class="table-label">table</span>
+    <span class="table-number" id="tableNumber"></span>
+  </div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand-mark"><i data-lucide="coffee"></i></div>
+      <h1 class="brand-name">CAFE <span class="gold">LOTTERY</span></h1>
+      <p class="brand-tag">Classic Luxury · Golden Brown</p>
+      <div class="divider"></div>
+      <p class="menu-title">Menu</p>
+    </header>
+
+    <nav class="menu" id="menu" aria-label="منوی کافه"></nav>
+
+    <footer>
+      <div class="notice">
+        <strong>🎁 پیشنهاد ویژه:</strong> هر سفارش، یک شانس در قرعه‌کشی هفتگی!
+      </div>
+
+      <div class="map-card">
+        <iframe
+          title="نقشه کافه لاتاری"
+          loading="lazy"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=51.38%2C35.68%2C51.45%2C35.72&layer=mapnik">
+        </iframe>
+      </div>
+
+      <p class="credit">© CAFE LOTTERY — همه حقوق محفوظ است</p>
+    </footer>
+
+    <div class="bottom-spacer"></div>
+  </div>
+
+  <div class="sticky-route" id="navRoute" style="display:none;">
+    <a class="route-btn" href="https://nshn.ir/" target="_blank" rel="noopener">
+      <i data-lucide="map-pin"></i>
+      مسیریابی تا کافه
+    </a>
+  </div>
+
+  <div class="sticky-bar-split" id="navTable" style="display:none;">
+    <button class="bar-section waiter-btn" id="waiterBtn" type="button" aria-label="صدا زدن گارسون">
+      <span class="bell-container">
+        <i data-lucide="concierge-bell"></i>
+        <span class="table-num-overlay" id="navTableLabel">0</span>
+      </span>
+    </button>
+    <button class="bar-section cart-btn" type="button">
+      <i data-lucide="shopping-cart"></i>
+      مشاهده سبد خرید
+    </button>
+  </div>
+
+<script>
+  // Menu data with products
+  const categories = [
+    { 
+      en:"Omelette", fa:"املت", icon:"egg",
+      items: [
+        { name:"املت ساده", price:70000 },
+        { name:"املت مخصوص", price:105000 },
+        { name:"املت قارچ", price:115000 },
+        { name:"املت بندری", price:130000 }
+      ]
+    },
+    { 
+      en:"Homemade", fa:"خونگی", icon:"utensils-crossed",
+      items: [
+        { name:"آش رشته", price:70000 },
+        { name:"حلیم", price:70000 },
+        { name:"آش جو", price:70000 },
+        { name:"کله جوش", price:75000 }
+      ]
+    },
+    { 
+      en:"Classic", fa:"کلاسیک", icon:"chef-hat",
+      items: [
+        { name:"نیمرو یک تخمه", price:58000 },
+        { name:"نیمرو دو تخمه", price:80000 },
+        { name:"اسکرمبل ساده", price:70000 },
+        { name:"اسکرمبل مخصوص", price:80000 },
+        { name:"سیب‌زمینی سرخ شده", price:75000 }
+      ]
+    },
+    { 
+      en:"Toast", fa:"تست", icon:"sandwich",
+      items: [
+        { name:"تست ساده", price:65000 },
+        { name:"تست مخصوص", price:95000 },
+        { name:"تست بندری", price:115000 }
+      ]
+    },
+    { 
+      en:"Plate", fa:"بشقاب", icon:"beef",
+      items: [
+        { name:"صبحانه مخصوص یک نفره", price:205000 },
+        { name:"صبحانه مخصوص دو نفره", price:345000 }
+      ]
+    },
+    { 
+      en:"Coffee", fa:"قهوه", icon:"coffee",
+      items: [
+        { name:"اسپرسو سینگل", price:45000 },
+        { name:"اسپرسو دبل", price:60000 },
+        { name:"آمریکانو", price:53000 },
+        { name:"کاپوچینو", price:68000 },
+        { name:"لاته", price:68000 },
+        { name:"موکا", price:73000 },
+        { name:"کارامل ماکیاتو", price:75000 },
+        { name:"وایت موکا", price:78000 },
+        { name:"فرنچ", price:63000 },
+        { name:"ترک", price:60000 },
+        { name:"فوری", price:53000 },
+        { name:"شات شکلات", price:10000 },
+        { name:"شات کارامل", price:10000 },
+        { name:"شات وانیل", price:10000 },
+        { name:"شات وایت چاکلت", price:10000 },
+        { name:"شات عسل", price:10000 }
+      ]
+    },
+    { 
+      en:"Cold Load", fa:"بارسرد", icon:"cup-soda",
+      items: [
+        { name:"آیس لاته", price:83000 },
+        { name:"آیس موکا", price:88000 },
+        { name:"آیس وایت موکا", price:93000 },
+        { name:"آیس کارامل ماکیاتو", price:90000 },
+        { name:"آیس آمریکانو", price:68000 },
+        { name:"کلد برو", price:68000 }
+      ]
+    },
+    { 
+      en:"Hot Load", fa:"بارگرم", icon:"flame",
+      items: [
+        { name:"هات چاکلت", price:73000 },
+        { name:"هات چاکلت وایت", price:78000 },
+        { name:"سیب", price:68000 },
+        { name:"زعفران", price:68000 },
+        { name:"زنجبیل دارچین", price:68000 },
+        { name:"شیر عسل", price:68000 }
+      ]
+    },
+    { 
+      en:"Tea, HerbalTea", fa:"چای و دمنوش", icon:"leaf",
+      items: [
+        { name:"چای سنتی", price:35000 },
+        { name:"چای کیسه‌ای", price:40000 },
+        { name:"چای ماسالا", price:48000 },
+        { name:"چای سبز", price:40000 },
+        { name:"دمنوش", price:43000 }
+      ]
+    },
+    { 
+      en:"Cold Drink", fa:"نوشیدنی سرد", icon:"glass-water",
+      items: [
+        { name:"بستنی کاکائو", price:88000 },
+        { name:"بستنی وانیل", price:88000 },
+        { name:"بستنی توت فرنگی", price:88000 },
+        { name:"فالوده سنتی", price:70000 },
+        { name:"فالوده شیرازی", price:70000 },
+        { name:"لیموناد", price:68000 },
+        { name:"موهیتو", price:75000 },
+        { name:"اسموتی موز", price:90000 },
+        { name:"اسموتی توت فرنگی", price:95000 },
+        { name:"اسموتی انبه", price:95000 }
+      ]
+    },
+    { 
+      en:"Shake", fa:"شیک", icon:"ice-cream-cone",
+      items: [
+        { name:"شیک موز", price:93000 },
+        { name:"شیک وانیل", price:93000 },
+        { name:"شیک شکلات", price:93000 },
+        { name:"شیک کاراملی", price:95000 },
+        { name:"شیک توت فرنگی", price:98000 }
+      ]
+    },
+    { 
+      en:"Cake", fa:"کیک", icon:"cake-slice",
+      items: [
+        { name:"کیک شکلاتی", price:85000 },
+        { name:"کیک شکلات تلخ", price:85000 },
+        { name:"چیز کیک توت فرنگی", price:95000 },
+        { name:"تیرامیسو", price:95000 }
+      ]
+    },
+    { 
+      en:"Salad", fa:"سالاد", icon:"salad",
+      items: [
+        { name:"سالاد فصل", price:75000 },
+        { name:"سالاد سزار", price:95000 }
+      ]
+    }
+  ];
+
+  const menu = document.getElementById('menu');
+
+function formatPrice(n){
+  return n.toLocaleString('fa-IR') + ' تومان';
+}
+
+categories.forEach(c => {
+  // wrapper برای دسته + لیست محصولاتش
+  const wrap = document.createElement('div');
+  wrap.className = 'cat-wrap';
+
+  // دکمه دسته
+  const btn = document.createElement('button');
+  btn.className = 'menu-btn in';
+  btn.type = 'button';
+  btn.setAttribute('aria-label', `${c.fa} ${c.en}`);
+  btn.dataset.category = c.en;
+  btn.innerHTML = `
+    <span class="cap right"><span class="label-fa">${c.fa}</span></span>
+    <span class="center-circle"><i data-lucide="${c.icon}"></i></span>
+    <span class="cap left"><span class="label-en">${c.en}</span></span>
+  `;
+
+  // پنل محصولات (اول بسته)
+  const panel = document.createElement('div');
+  panel.className = 'cat-items';
+  panel.innerHTML = c.items.map(it => `
+    <div class="item-row">
+      <span class="item-name">${it.name}</span>
+      <span class="item-price">${formatPrice(it.price)}</span>
+    </div>
+  `).join('');
+
+  // کلیک = باز/بسته کردن
+  btn.addEventListener('click', () => {
+    panel.classList.toggle('open');
+    btn.classList.toggle('active');
+  });
+
+  wrap.appendChild(btn);
+  wrap.appendChild(panel);
+  menu.appendChild(wrap);
+});
+
+lucide.createIcons();
+
+
+  lucide.createIcons();
+
+  let audioCtx = null;
+  function playDing(){
+    try{
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const freqs = [1320, 1980];
+      freqs.forEach((f, i) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(f, now);
+
+        const peak = i === 0 ? 0.35 : 0.18;
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(peak, now + 0.005);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.1);
+
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      });
+    }catch(e){}
+  }
+
+  function initNav(){
+    const params = new URLSearchParams(window.location.search);
+    const tableNum = params.get('table');
+
+    const navRoute = document.getElementById('navRoute');
+    const navTable = document.getElementById('navTable');
+    const tableBox = document.getElementById('tableBox');
+
+    if (tableNum) {
+      navRoute.style.display = 'none';
+      navTable.style.display = 'flex';
+      document.getElementById('navTableLabel').innerText = tableNum;
+
+      document.getElementById('tableNumber').innerText = tableNum;
+      tableBox.style.display = 'flex';
+
+      localStorage.setItem('table', tableNum);
+    } else {
+      navRoute.style.display = 'flex';
+      navTable.style.display = 'none';
+      tableBox.style.display = 'none';
+    }
+  }
+
+  const waiterBtn = document.getElementById('waiterBtn');
+  waiterBtn.addEventListener('click', () => {
+    playDing();
+    waiterBtn.classList.remove('ringing');
+    void waiterBtn.offsetWidth;
+    waiterBtn.classList.add('ringing');
+  });
+
+  const buttons = document.querySelectorAll('.menu-btn');
+  window.addEventListener('load', () => {
+    initNav();
+    buttons.forEach((b, i) => {
+      b.style.animationDelay = (i * 0.1) + 's';
+      b.classList.add('in');
+    });
+  });
+</script>
+</body>
+</html>
